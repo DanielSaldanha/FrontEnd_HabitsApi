@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Minhas Medalhas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">
+        <button>⬅️ Voltar</button>
+      </a>
+    </nav>
+    <div>
+      <button onclick="toggleTheme()">🌙/☀️</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>🏅 Minhas Medalhas de Bronze</h2>
+    <div id="badgesList"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    async function loadBadges() {
+      const nickname = localStorage.getItem("nickname");
+      if (!nickname) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const res = await fetch(`${API}/badges?badge=bronze&clientId=${nickname}`);
+      const list = document.getElementById("badgesList");
+      list.innerHTML = "";
+
+      if (!res.ok) {
+        list.innerHTML = "<p>Você ainda não possui medalhas de bronze.</p>";
+        return;
+      }
+
+      const data = await res.json();
+      if (data.length === 0) {
+        list.innerHTML = "<p>Você ainda não possui medalhas de bronze.</p>";
+        return;
+      }
+
+      data.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "habit-card";
+        div.innerHTML = `
+          🥉 <strong>${b.name}</strong><br>
+          Data: ${b.date} | Consistência: ${b.consistency}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // Inicializa
+    checkSession();
+    loadBadges();
+  </script>
+</body>
+</html>

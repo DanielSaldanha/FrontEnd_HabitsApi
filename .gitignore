@@ -1,0 +1,39 @@
+# Node.js
+node_modules/
+package-lock.json
+yarn-error.log
+yarn-debug.log
+
+# Build outputs
+dist/
+build/
+out/
+
+# VSCode settings
+.vscode/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Log files
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# SASS/SCSS source maps
+*.css.map
+
+# Test/coverage reports
+coverage/
+*.lcov
+
+# IDE settings
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.sublime-settings

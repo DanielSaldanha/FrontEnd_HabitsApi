@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Habit Hero</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="loginPage">
+    <h2>Bem-vindo ao Habit Hero</h2>
+    <form id="loginForm">
+      <label for="nickname">Digite seu Nickname:</label>
+      <input type="text" id="nickname" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <script>
+    // Se já existir sessão, pula login
+    if (localStorage.getItem("nickname")) {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const nickname = document.getElementById("nickname").value.trim();
+      if (!nickname) return;
+      localStorage.setItem("nickname", nickname);
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

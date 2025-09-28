@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Habit Hero Front</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <button onclick="showPage('habitsPage')">Meus Hábitos</button>
+      <button onclick="showPage('progressPage')">Progresso</button>
+      <a href="badges.html">
+        <button>🏅 Minhas Medalhas</button>
+      </a>
+    </nav>
+    <div>
+      <button onclick="toggleTheme()">🌙/☀️</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Página Habitos -->
+    <section id="habitsPage">
+      <h2>Meus Hábitos</h2>
+      <form id="habitForm">
+        <label for="name">Nome do Hábito:</label>
+        <input type="text" id="name" required>
+        <label for="goalType">Tipo:</label>
+        <select id="goalType" required>
+          <option value="bool">Bool</option>
+          <option value="count">Count</option>
+        </select>
+        <label for="goal">Meta:</label>
+        <input type="number" id="goal" required>
+        <button type="submit">Criar Hábito</button>
+      </form>
+      <div id="habitsList"></div>
+    </section>
+
+    <!-- Página Progresso -->
+    <section id="progressPage" class="hidden">
+      <h2>Progresso Semanal</h2>
+      <div id="progressList"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
