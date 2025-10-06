@@ -1,4 +1,5 @@
-const API = "https://localhost:7004/api";
+const API = "https://localhost:7256";
+const API_LOGS = "https://localhost:7285";
 
 // ----- Tema Claro/Escuro -----
 function loadTheme() {
@@ -87,14 +88,14 @@ async function deleteHabit(id) {
 
 async function markDone(id) {
   const nickname = localStorage.getItem("nickname");
-  await fetch(`${API}/logs?id=${id}&clientId=${nickname}`, {method: "POST"});
+  await fetch(`${API_LOGS}/logs?id=${id}&clientId=${nickname}`, {method: "POST"});
   loadHabits();
 }
 
 // ----- Progresso -----
 async function loadProgress() {
   const nickname = localStorage.getItem("nickname");
-  const res = await fetch(`${API}/stats/weekly?clientId=${nickname}`);
+  const res = await fetch(`${API_LOGS}/stats/weekly?clientId=${nickname}`);
   const list = document.getElementById("progressList");
   list.innerHTML = "";
 
@@ -132,7 +133,7 @@ async function loadBadges() {
     if (!list) continue;
 
     try {
-      const res = await fetch(`${API}/User/badges?badge=${tipo}&clientId=${nickname}`);
+      const res = await fetch(`${API_LOGS}/badges?badge=${tipo}&clientId=${nickname}`);
       if (!res.ok) {
         const msg = await res.text();
         list.innerHTML = `<li>${msg}</li>`;
